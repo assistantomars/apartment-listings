@@ -1,4 +1,4 @@
-/* شقق للبيع — نسخة تجريبية: من غير سيرفر، والتخزين في المتصفح بس */
+/* شقتك — نسخة تجريبية: من غير سيرفر، والتخزين في المتصفح بس */
 (function () {
   'use strict';
 
@@ -63,6 +63,15 @@
     }
   ];
 
+  var ICON = {
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.4"/></svg>',
+    bed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18"/><path d="M7 10V7h10v3"/></svg>',
+    bath: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M8 19l-1 2M16 19l1 2"/></svg>',
+    area: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h6V4"/></svg>',
+    floor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V9l7-5 7 5v12"/><path d="M5 21h14"/><path d="M10 21v-5h4v5"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6.3 6.3l1.2-1.2a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>'
+  };
+
   var escapeMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
   function esc(value) {
@@ -118,25 +127,25 @@
       : '<div class="flat-noimg">من غير صورة</div>';
 
     return '<article class="flat-card">' +
-        photo +
-        '<div class="flat-card-head">' +
-          '<span class="flat-num">' + listing.number + '</span>' +
-          '<div class="flat-head-text">' +
-            '<h2 class="flat-title">' + esc(listing.title) + '</h2>' +
-            '<p class="flat-sub">' + esc(listing.neighborhood) + (listing.mine ? ' · شقتك' : '') + '</p>' +
-          '</div>' +
+        '<div class="flat-photo-wrap">' +
+          photo +
+          '<span class="flat-price">' + money(listing.price) + '</span>' +
+          (listing.mine ? '<span class="flat-badge">إعلانك</span>' : '') +
         '</div>' +
-        '<p class="flat-price">' + money(listing.price) + '</p>' +
-        '<p class="flat-specs">' +
-          '<span class="flat-spec">' + listing.area + ' متر</span>' +
-          '<span class="flat-spec">' + roomsText(listing.rooms) + '</span>' +
-          '<span class="flat-spec">' + bathsText(listing.baths) + '</span>' +
-          '<span class="flat-spec">' + floorText(listing.floor) + '</span>' +
-        '</p>' +
-        '<p class="flat-desc">' + esc(listing.description) + '</p>' +
-        '<div class="flat-contact">' +
-          '<span class="flat-phone" dir="ltr">' + esc(listing.phone) + '</span>' +
-          '<button class="btn btn-ghost btn-small" type="button" data-copy="' + esc(listing.phone) + '">انسخ الرقم</button>' +
+        '<div class="flat-body">' +
+          '<h2 class="flat-title">' + esc(listing.title) + '</h2>' +
+          '<p class="flat-loc">' + ICON.pin + esc(listing.neighborhood) + '<span class="flat-num">إعلان رقم ' + listing.number + '</span></p>' +
+          '<p class="flat-specs">' +
+            '<span class="flat-spec">' + ICON.bed + roomsText(listing.rooms) + '</span>' +
+            '<span class="flat-spec">' + ICON.bath + bathsText(listing.baths) + '</span>' +
+            '<span class="flat-spec">' + ICON.area + listing.area + ' م²</span>' +
+            '<span class="flat-spec">' + ICON.floor + floorText(listing.floor) + '</span>' +
+          '</p>' +
+          '<p class="flat-desc">' + esc(listing.description) + '</p>' +
+          '<div class="flat-contact">' +
+            '<span class="flat-phone" dir="ltr">' + ICON.phone + esc(listing.phone) + '</span>' +
+            '<button class="btn btn-call" type="button" data-copy="' + esc(listing.phone) + '">انسخ الرقم</button>' +
+          '</div>' +
         '</div>' +
       '</article>';
   }
@@ -177,34 +186,27 @@
     });
 
     var hoods = [['all', 'كل الأحياء']].concat(names.map(function (name) { return [name, name]; }));
-    var rooms = [['all', 'الكل'], ['2', '2'], ['3', '3'], ['4', '4 وأكتر']];
-    var prices = [['all', 'الكل'], ['3500000', '3.5 مليون'], ['4000000', '4 مليون'], ['4500000', '4.5 مليون']];
+    var rooms = [['all', 'أي عدد'], ['2', '2 غرف'], ['3', '3 غرف'], ['4', '4 غرف وأكتر']];
+    var prices = [['all', 'أي سعر'], ['3500000', 'لحد 3.5 مليون'], ['4000000', 'لحد 4 مليون'], ['4500000', 'لحد 4.5 مليون']];
 
-    return '<section class="group">' +
-        '<h2 class="group-title">دور على شقة</h2>' +
+    return '<section class="filter-bar" aria-label="بحث وفلاتر الشقق">' +
         '<div class="filters">' +
-          '<div class="field"><label for="f-query">بحث</label>' +
-            '<input id="f-query" type="search" autocomplete="off" value="' + esc(filters.query) + '"></div>' +
+          '<div class="field field-search"><label for="f-query">بحث</label>' +
+            '<input id="f-query" type="search" autocomplete="off" placeholder="اكتب حي أو وصف…" value="' + esc(filters.query) + '"></div>' +
           '<div class="field"><label for="f-hood">الحي</label>' +
             '<select id="f-hood">' + optionsHtml(hoods, filters.hood) + '</select></div>' +
           '<div class="field"><label for="f-rooms">الغرف</label>' +
             '<select id="f-rooms">' + optionsHtml(rooms, filters.rooms) + '</select></div>' +
           '<div class="field"><label for="f-max">أقصى سعر</label>' +
             '<select id="f-max">' + optionsHtml(prices, filters.maxPrice) + '</select></div>' +
-          '<div><button class="btn btn-ghost btn-small" type="button" id="clear-filters">امسح الفلاتر</button></div>' +
+          '<div class="field field-clear"><button class="btn btn-ghost" type="button" id="clear-filters">امسح الفلاتر</button></div>' +
         '</div>' +
-        '<p class="count" id="count"></p>' +
       '</section>' +
-      '<div id="results"></div>' +
-      '<section class="group">' +
-        '<h2 class="group-title">عشان تنزل كمنصة حقيقية</h2>' +
-        '<ul class="roadmap">' +
-          '<li>سيرفر وقاعدة بيانات، عشان كل الناس تشوف نفس الإعلانات.</li>' +
-          '<li>حسابات للمالكين والمشترين، وتسجيل دخول.</li>' +
-          '<li>رفع صور من الموبايل، ومراجعة الإعلان قبل ما ينشر.</li>' +
-          '<li>بحث على الخريطة وحفظ الشقق اللي تعجبك.</li>' +
-        '</ul>' +
-      '</section>';
+      '<div class="results-head">' +
+        '<h2 class="group-title">الشقق المتاحة</h2>' +
+        '<p class="count" id="count"></p>' +
+      '</div>' +
+      '<div id="results"></div>';
   }
 
   function paintResults() {
@@ -256,7 +258,7 @@
 
   function postHtml() {
     if (published) {
-      return '<section class="group">' +
+      return '<section class="group post-done">' +
           '<h2 class="group-title">تم النشر</h2>' +
           '<div class="callout is-note"><h3>شقتك نزلت في القائمة</h3>' +
             '<p>رقمها ' + published.number + '. هتلاقيها فوق في صفحة الشقق.</p></div>' +
@@ -267,7 +269,7 @@
         '</section>';
     }
 
-    return '<section class="group">' +
+    return '<section class="group post-card">' +
         '<h2 class="group-title">بيانات الشقة</h2>' +
         '<form id="post-form" novalidate>' +
           '<div class="form-grid">' +

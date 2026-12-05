@@ -3,28 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شقق للبيع</title>
+<title>شقتك | شقق للبيع من المالك مباشرة</title>
 <meta name="description" content="منصة تجريبية: صاحب الشقة ينشر شقته للبيع، والمشتري يدور بالحي وعدد الغرف والسعر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/photos.css">
 </head>
 <body>
-<div class="page">
-  <header class="site-head">
-    <h1>شقق للبيع</h1>
-    <p class="fact" id="fact"></p>
-    <p class="intro">صاحب الشقة ينشر شقته بالسعر والمساحة والوصف، والمشتري يدور بالحي أو بعدد الغرف ويوصل لصاحب الشقة على طول. جرّب تنشر شقة من صفحة انشر شقتك وشوفها بتنزل في القائمة.</p>
-  </header>
 
-  <nav class="site-nav" aria-label="صفحات المنصة">
-    <a href="#/" data-nav="browse">الشقق</a>
-    <a href="#/post" data-nav="post">انشر شقتك</a>
-  </nav>
+<p class="demo-banner"><strong>نسخة تجريبية</strong> — الشقق والأسعار والأرقام المعروضة للتوضيح فقط، مش إعلانات حقيقية.</p>
 
-  <main id="app"></main>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="#/" aria-label="شقتك — الصفحة الرئيسية">
+      <span class="brand-mark">ش</span>
+      <span class="brand-name">شقتك</span>
+    </a>
+    <nav class="site-nav" aria-label="صفحات المنصة">
+      <a href="#/" data-nav="browse">الشقق</a>
+      <a href="#/post" data-nav="post" class="nav-cta">انشر شقتك</a>
+    </nav>
+  </div>
+</header>
 
-  <footer class="closing">الشقق الأربعة والأسعار والأرقام والصور دي تجريبية للعرض بس، مش إعلانات حقيقية. الصور توضيحية.</footer>
-</div>
+<section class="hero">
+  <div class="container">
+    <h1>دور على شقتك من المالك على طول</h1>
+    <p class="hero-sub">من غير وسطاء ومن غير عمولة: صاحب الشقة ينشرها بنفسه بالسعر والمساحة والصور، وأنت تكلم صاحبها مباشرة.</p>
+    <p class="hero-fact"><span id="fact"></span></p>
+  </div>
+</section>
+
+<main class="container" id="app"></main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <div>
+      <p class="footer-brand">شقتك</p>
+      <p class="footer-line">منصة بيع الشقق من المالك للمشتري مباشرة.</p>
+    </div>
+    <p class="footer-note">نسخة تجريبية للعرض — كل البيانات والصور توضيحية.</p>
+  </div>
+</footer>
+
 <script src="assets/app.js"></script>
 </body>
 </html>
