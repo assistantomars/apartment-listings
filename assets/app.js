@@ -17,7 +17,7 @@
       price: 2950000,
       phone: '0100 000 0001',
       description: 'تشطيب سوبر لوكس، فيو مفتوح على شارع هادي، وقريبة من مترو المعادي. المطبخ أمريكي والشقة فيها عداد كهربا ومياه مستقل.',
-      photo: 'assets/photos/living.jpg'
+      photoKey: 'living'
     },
     {
       id: 'seed-2',
@@ -31,7 +31,7 @@
       price: 4300000,
       phone: '0100 000 0002',
       description: 'جوّه كمبوند فيه أمن 24 ساعة وجراج وحديقة مشتركة. الشقة على البحرية ومطبخها كبير.',
-      photo: 'assets/photos/kitchen.jpg'
+      photoKey: 'kitchen'
     },
     {
       id: 'seed-3',
@@ -45,7 +45,7 @@
       price: 3150000,
       phone: '0100 000 0003',
       description: 'بلكونة واسعة على شارع مليان شجر، وقريبة من مول العرب. الشقة مفروشة جزئيًا.',
-      photo: 'assets/photos/balcony.jpg'
+      photoKey: 'balcony'
     },
     {
       id: 'seed-4',
@@ -59,7 +59,7 @@
       price: 3800000,
       phone: '0100 000 0004',
       description: 'دور أخير بسطح مستقل، وغرفة ماستر بحمام. قريبة من الترام وشارع فوزي معاذ.',
-      photo: 'assets/photos/bedroom.jpg'
+      photoKey: 'bedroom'
     }
   ];
 
@@ -113,8 +113,8 @@
   var published = null;
 
   function cardHtml(listing) {
-    var photo = listing.photo
-      ? '<img class="flat-photo" src="' + esc(listing.photo) + '" alt="صورة توضيحية لغرفة في شقة ' + listing.area + ' متر في ' + esc(listing.neighborhood) + '" loading="lazy">'
+    var photo = listing.photoKey
+      ? '<div class="flat-photo photo-' + esc(listing.photoKey) + '" role="img" aria-label="صورة توضيحية لغرفة في شقة ' + listing.area + ' متر في ' + esc(listing.neighborhood) + '"></div>'
       : '<div class="flat-noimg">من غير صورة</div>';
 
     return '<article class="flat-card">' +
@@ -348,7 +348,7 @@
         price: price,
         phone: value('phone').trim(),
         description: value('description').trim() || 'من غير وصف.',
-        photo: '',
+        photoKey: '',
         mine: true
       };
 
