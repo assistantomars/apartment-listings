@@ -53,6 +53,8 @@ python3 -m http.server 8000
 index.html               الصفحة
 assets/style.css         التصميم (ألوان ومسافات وكروت)
 assets/app.js            المنطق: البحث والفلترة والنشر والتخزين المحلي
-assets/photos/           صور توضيحية للشقق التجريبية
+assets/photos.css        صور الشقق التجريبية مضمنة كـ data URI (مضغوطة 640px)
 original-prototype/      ملفات النسخة الأولى (React) اللي اتبنت في منصة الملفات، للرجوع بس
 ```
+
+الصور جوه `assets/photos.css` كـ data URI عشان الموقع يشتغل من غير أي ملفات صور خارجية. لو حبيت تحطها كملفات jpg منفصلة، حطها في `assets/photos/` وغيّر `photoKey` في `assets/app.js` لـ `photo` بمسار الصورة.
